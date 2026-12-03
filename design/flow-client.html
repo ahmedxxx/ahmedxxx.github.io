@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سوليد · مشروعي</title><link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>body:not(.font-noto) { font-family: 'IBM Plex Sans Arabic', 'Noto Arabic', sans-serif; }</style>
+</head><body>
+<div class="wrap">
+  <a class="fontsw" href="index.html" style="display:block;text-align:left">← كل الأدوار</a>
+  <div class="hdr" style="margin-top:10px">
+    <div><img class="logo" src="assets/SOLID_ar_Ivory.svg" alt="شعار سوليد"><div class="acct">حساب عميل · أبو فهد</div>
+      <div class="greet">المسار الأساسي للعميل <span>مشروعي</span></div>
+      <button class="fontsw" type="button" onclick="switchFont()" style="background:none;border:none;cursor:pointer">الخط: <span class="fontname">آي بي إم بلكس عربي</span> — بدّله</button>
+    </div>
+    <button class="bell" type="button" aria-label="الإشعارات" onclick="bell()"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bdg">3</span></button>
+  </div>
+  <div id="notif" class="notif-panel card"><h2>الإشعارات</h2>
+    <div class="row"><span class="nm">طلب سعر جديد من عميل<small>قبل ساعة</small></span><span style="display:flex;gap:8px;align-items:center"><span class="tag hot">جديد</span><b class="num"></b></span></div><div class="row"><span class="nm">تم اعتماد مستخلص<small>أمس</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num"></b></span></div><div class="row"><span class="nm">تذكير: صرف الرواتب يوم 25<small></small></span><span style="display:flex;gap:8px;align-items:center"><b class="num"></b></span></div>
+  </div>
+<section class="sect pview on" id="f-list">
+  <div class="card"><h2>مشاريعي</h2><p class="mut">مشاريعك مع الشركة. اضغط على مشروع لفتحه.</p><div class="row" style="cursor:pointer" onclick="fstep('f-det')"><span class="nm">فيلا السالم<small>إنجاز 62% · التسليم المتوقع مارس</small></span><b class="num">62%</b></div>
+  <p class="mut" style="margin-top:10px">اختر عنصراً لفتحه.</p></div>
+</section>
+<section class="sect pview" id="f-det">
+  <div class="card"><a class="fontsw" href="javascript:fstep('f-list')" style="display:block;text-align:left">← رجوع</a>
+  <h2 style="margin-top:8px">فيلا السالم</h2><p class="mut">كل ما يخص مشروعك: الحالة، الدفعات، المخططات، الطلبات.</p></div>
+  <details class="grp"><summary>الحالة</summary><div class="in"><div class="row"><span class="nm">نسبة الإنجاز<small></small></span><span style="display:flex;gap:8px;align-items:center"><b class="num">62%</b></span></div><div class="row"><span class="nm">صور الأسبوع<small>4 صور من الموقع</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num"></b></span></div></div></details><details class="grp"><summary>الدفعات</summary><div class="in"><div class="row"><span class="nm">الدفعة الرابعة<small>سددت 1 ديسمبر</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num">8,000.000</b></span></div><div class="row"><span class="nm">الدفعة الخامسة<small>تستحق 10 ديسمبر</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num">12,000.000</b></span></div></div></details><details class="grp"><summary>المخططات</summary><div class="in"><div class="row"><span class="nm">مخطط الدور الأرضي<small>PDF</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num"></b></span></div><div class="row"><span class="nm">مخطط الواجهة<small>PDF</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num"></b></span></div></div></details><details class="grp"><summary>إشعارات هذا المشروع</summary><div class="in"><div class="row"><span class="nm">اختيار الألوان مطلوب<small>اليوم</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num"></b></span></div><div class="row"><span class="nm">صب سقف الدور الثاني تم<small>أمس</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num"></b></span></div></div></details>
+  <button class="btnp" type="button" onclick="fstep('f-act')">طلب جديد</button>
+</section>
+<section class="sect pview" id="f-act">
+  <div class="card"><a class="fontsw" href="javascript:fstep('f-det')" style="display:block;text-align:left">← رجوع</a>
+  <h2 style="margin-top:8px">طلب جديد</h2><div class="row"><span class="nm">نوع الطلب<small>عرض سعر / تعديل / استفسار</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num"></b></span></div><div class="row"><span class="nm">الوصف<small></small></span><span style="display:flex;gap:8px;align-items:center"><b class="num"></b></span></div>
+  <button class="btnp" type="button" style="margin-top:12px">إرسال الطلب</button>
+  <div style="margin-top:6px"><button class="idot" type="button" aria-label="ماذا يفعل هذا؟" onclick="info(this)">i</button><div class="iinfo">يصل طلبك للمدير مباشرة ويظهر في شاشته. لا يلزمك بشيء حتى توافق على النتيجة.</div></div>
+  </div>
+</section>
+</div>
+<script src="app.js"></script>
+</body></html>
