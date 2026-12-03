@@ -51,3 +51,27 @@ function fstep(id) {
   $('#' + id).classList.add('on');
   window.scrollTo(0, 0);
 }
+// round 3: theme (dark default), info-dots switch, global search, settings
+if (localStorage.getItem('solid-theme') === 'light') document.body.setAttribute('data-theme', 'light');
+function theme(t) {
+  if (t === 'light') document.body.setAttribute('data-theme', 'light'); else document.body.removeAttribute('data-theme');
+  localStorage.setItem('solid-theme', t);
+  $all('.themetgl').forEach(e => e.classList.toggle('on', t === 'light'));
+}
+if (localStorage.getItem('solid-info') === '1') document.body.classList.add('show-info');
+function infotgl(el) {
+  document.body.classList.toggle('show-info');
+  localStorage.setItem('solid-info', document.body.classList.contains('show-info') ? '1' : '0');
+  if (el) el.classList.toggle('on', document.body.classList.contains('show-info'));
+}
+function srch(q) {
+  q = q.trim();
+  $all('.row, details.grp').forEach(function (r) {
+    if (!q) { r.classList.remove('sr-hide'); return; }
+    r.classList.toggle('sr-hide', r.textContent.indexOf(q) === -1);
+  });
+}
+document.addEventListener('DOMContentLoaded', function () {
+  $all('.themetgl').forEach(e => e.classList.toggle('on', localStorage.getItem('solid-theme') === 'light'));
+  $all('.infotgl').forEach(e => e.classList.toggle('on', localStorage.getItem('solid-info') === '1'));
+});
