@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سوليد · الإعدادات</title><link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+</head><body><div class="wrap">
+<a class="fontsw" href="index.html" style="display:block;text-align:left">← رجوع</a>
+<div class="hdr" style="margin-top:10px"><div><img class="logo" src="assets/SOLID_ar_Ivory.svg" alt="شعار سوليد" style="width:108px"><div class="acct">الإعدادات</div><div class="greet">الإعدادات <span>الشكل والخط والشرح والنسخ الاحتياطي</span></div></div></div>
+<div class="brandstrip"></div><div class="brandtag">شركة سوليد للمقاولات</div>
+<div class="card"><h2>الشكل</h2>
+<div class="setrow"><span>الوضع الفاتح (الافتراضي: الداكن)</span><button class="tgl themetgl" type="button" onclick="theme(document.body.getAttribute('data-theme')==='light'?'dark':'light')"></button></div>
+<div class="setrow"><span>الخط</span><a class="tag" href="fonts.html">فتح شاشة الخطوط (٣٠ خياراً)</a></div>
+<div class="setrow"><span>نقاط الشرح (i) بجانب العناصر</span><button class="tgl infotgl" type="button" onclick="infotgl(this)"></button></div>
+<p class="mut">نقاط الشرح مخفية افتراضياً لتبقى الشاشة نظيفة؛ فعّلها هنا متى احتجتها.</p></div>
+<div class="card"><h2>النسخ الاحتياطي والاستعادة</h2>
+<div class="setrow"><span>نسخة احتياطية الآن (تنزيل ملف)</span><button class="tag" type="button">تنزيل</button></div>
+<div class="setrow"><span>استعادة من ملف نسخة</span><button class="tag" type="button">رفع ملف</button></div>
+<div class="setrow"><span>نسخ تلقائي كل ٤ ساعات</span><button class="tgl on" type="button" onclick="tgl(this)"></button></div>
+<p class="mut">افتراضي بانتظار اعتماد أحمد (النقطة ٢٤ لم تُجَب بعد): النسخ التلقائي كل ٤ ساعات + تنزيل واستعادة يدوية من هنا.</p></div>
+<div class="card"><h2>الحساب</h2>
+<div class="setrow"><span>اللغة</span><span class="tag">العربية</span></div>
+<div class="setrow"><span>تسجيل الخروج</span><button class="tag" type="button">خروج</button></div></div>
+</div><script src="app.js"></script></body></html>
