@@ -1,0 +1,37 @@
+// Solid design preview: tabs, bottom-bar sections, collapsibles, info dots. Client-side only, synthetic data.
+function $(s, r) { return (r || document).querySelector(s); }
+function $all(s, r) { return Array.from((r || document).querySelectorAll(s)); }
+// font: stored choice, default Plex
+if (localStorage.getItem('solid-font') === 'noto') document.body.classList.add('font-noto');
+function switchFont() {
+  document.body.classList.toggle('font-noto');
+  localStorage.setItem('solid-font', document.body.classList.contains('font-noto') ? 'noto' : 'plex');
+  $all('.fontname').forEach(e => e.textContent = document.body.classList.contains('font-noto') ? 'نوتو سانس عربي' : 'آي بي إم بلكس عربي');
+}
+// bottom bar sections
+function go(id, btn) {
+  $all('.sect').forEach(s => s.classList.remove('on'));
+  $('#' + id).classList.add('on');
+  $all('.bb').forEach(b => b.classList.remove('on'));
+  if (btn) btn.classList.add('on');
+  window.scrollTo(0, 0);
+}
+// tab strips (inside home)
+function tab(id, btn) {
+  const p = btn.closest('.tabbox');
+  $all('.tabpane', p).forEach(s => s.classList.remove('on'));
+  $('#' + id).classList.add('on');
+  $all('.tabs button', p).forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+// info dots
+function info(btn) {
+  const box = btn.parentElement.querySelector('.iinfo') || btn.closest('.card, .qa, .sum, .row')?.querySelector('.iinfo');
+  if (!box) return;
+  const was = box.classList.contains('show');
+  $all('.iinfo.show').forEach(x => x.classList.remove('show'));
+  $all('.idot.on').forEach(x => x.classList.remove('on'));
+  if (!was) { box.classList.add('show'); btn.classList.add('on'); }
+}
+// notifications panel (top bell)
+function bell() { $('#notif').classList.toggle('on'); }
