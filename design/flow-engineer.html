@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سوليد · القسايم</title><link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>body:not(.font-noto) { font-family: 'IBM Plex Sans Arabic', 'Noto Arabic', sans-serif; }</style>
+</head><body>
+<div class="wrap">
+  <a class="fontsw" href="index.html" style="display:block;text-align:left">← كل الأدوار</a>
+  <div class="hdr" style="margin-top:10px">
+    <div><img class="logo" src="assets/SOLID_ar_Ivory.svg" alt="شعار سوليد"><div class="acct">حساب مهندس موقع · خالد العتيبي</div>
+      <div class="greet">المسار الأساسي للمهندس <span>القسايم</span></div>
+      <button class="fontsw" type="button" onclick="switchFont()" style="background:none;border:none;cursor:pointer">الخط: <span class="fontname">آي بي إم بلكس عربي</span> — بدّله</button>
+    </div>
+    <button class="bell" type="button" aria-label="الإشعارات" onclick="bell()"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bdg">3</span></button>
+  </div>
+  <div id="notif" class="notif-panel card"><h2>الإشعارات</h2>
+    <div class="row"><span class="nm">طلب سعر جديد من عميل<small>قبل ساعة</small></span><span style="display:flex;gap:8px;align-items:center"><span class="tag hot">جديد</span><b class="num"></b></span></div><div class="row"><span class="nm">تم اعتماد مستخلص<small>أمس</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num"></b></span></div><div class="row"><span class="nm">تذكير: صرف الرواتب يوم 25<small></small></span><span style="display:flex;gap:8px;align-items:center"><b class="num"></b></span></div>
+  </div>
+<section class="sect pview on" id="f-list">
+  <div class="card"><h2>القسايم</h2><p class="mut">كل القسايم المسندة إليك. اضغط على قسيمة لفتحها.</p><div class="row" style="cursor:pointer" onclick="fstep('f-det')"><span class="nm">قسيمة فيلا السالم<small>العميل أبو فهد · إنجاز 62%</small></span><b class="num">62%</b></div><div class="row" style="cursor:pointer" onclick="fstep('f-det')"><span class="nm">قسيمة عمارة الجابرية<small>شركة الديوان · إنجاز 31%</small></span><b class="num">31%</b></div><div class="row" style="cursor:pointer" onclick="fstep('f-det')"><span class="nm">قسيمة فيلا اليرموك<small>أم عبدالله · إنجاز 88%</small></span><b class="num">88%</b></div>
+  <p class="mut" style="margin-top:10px">اختر عنصراً لفتحه.</p></div>
+</section>
+<section class="sect pview" id="f-det">
+  <div class="card"><a class="fontsw" href="javascript:fstep('f-list')" style="display:block;text-align:left">← رجوع</a>
+  <h2 style="margin-top:8px">قسيمة فيلا السالم</h2><p class="mut">كل ما يخص هذه القسيمة في مكان واحد.</p></div>
+  <details class="grp"><summary>التقارير السابقة</summary><div class="in"><div class="row"><span class="nm">تقرير أمس<small>18 عاملاً · تسليح سقف الدور الثاني</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num">مرسل</b></span></div><div class="row"><span class="nm">تقرير الأحد<small>20 عاملاً · صب القواعد</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num">معتمد</b></span></div></div></details><details class="grp"><summary>ملفات القسيمة</summary><div class="in"><div class="row"><span class="nm">مخطط الدور الأرضي<small>PDF · آخر إصدار</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num"></b></span></div><div class="row"><span class="nm">صور الاستلام<small>6 صور</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num"></b></span></div></div></details><details class="grp"><summary>إشعارات هذه القسيمة</summary><div class="in"><div class="row"><span class="nm">تم اعتماد تقرير الأحد<small>من المدير</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num">أمس</b></span></div><div class="row"><span class="nm">تنبيه: تأخر مادة<small>اليوم</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num">اليوم</b></span></div></div></details>
+  <button class="btnp" type="button" onclick="fstep('f-act')">إنشاء تقرير</button>
+</section>
+<section class="sect pview" id="f-act">
+  <div class="card"><a class="fontsw" href="javascript:fstep('f-det')" style="display:block;text-align:left">← رجوع</a>
+  <h2 style="margin-top:8px">إنشاء تقرير</h2><div class="row"><span class="nm">التاريخ<small>اليوم</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num"></b></span></div><div class="row"><span class="nm">عدد العمال<small></small></span><span style="display:flex;gap:8px;align-items:center"><b class="num">18</b></span></div><div class="row"><span class="nm">ملخص الأعمال<small>صب سقف الدور الثاني</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num"></b></span></div><div class="row"><span class="nm">إرفاق صور وملفات<small>صورتان مرفقتان</small></span><span style="display:flex;gap:8px;align-items:center"><b class="num">مرفق</b></span></div>
+  <button class="btnp" type="button" style="margin-top:12px">إرسال التقرير</button>
+  <div style="margin-top:6px"><button class="idot" type="button" aria-label="ماذا يفعل هذا؟" onclick="info(this)">i</button><div class="iinfo">يصل التقرير للمدير فوراً ويظهر في تقارير الموقع. ما الذي يتأثر: سجل التقارير فقط، لا كميات ولا مبالغ.</div></div>
+  </div>
+</section>
+</div>
+<script src="app.js"></script>
+</body></html>
