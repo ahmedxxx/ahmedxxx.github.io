@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سوليد · اختيار الخط</title><link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+.cmp{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+@media(min-width:760px){.cmp{grid-template-columns:1fr 1fr}}
+.fcol{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.fcol h3{font-size:15px;margin-bottom:4px}
+.fcol .en{color:var(--dim);font-size:11.5px;direction:ltr;text-align:right;display:block;margin-bottom:12px}
+.fplex{font-family:'IBM Plex Sans Arabic','Noto Arabic',sans-serif}
+.fnoto{font-family:'Noto Arabic',sans-serif}
+.s1{font-size:22px;font-weight:700}.s2{font-size:15px;margin-top:8px}.s3{font-size:13px;color:var(--dim);margin-top:8px;line-height:1.9}
+.fcol .btnp{font-size:14px;padding:10px}
+.pick{display:block;width:100%;margin-top:12px;background:none;border:1px solid var(--accent);color:var(--accent);border-radius:14px;padding:11px;font:inherit;font-weight:700;cursor:pointer}
+.pick.sel{background:var(--accent);color:#fff}
+</style></head><body><div class="wrap">
+<a class="fontsw" href="index.html" style="display:block;text-align:left;margin:10px 0">← كل الأدوار</a>
+<div class="hdr"><div><img class="logo" src="assets/SOLID_ar_Ivory.svg" alt="شعار سوليد"><div class="acct">اختيار خط التطبيق</div>
+<div class="greet">خياران رسميان</div></div></div>
+<p class="mut" style="margin-top:10px">نفس النصوص في العمودين. اضغط «اخترت هذا الخط» في العمود الذي يريحك أكثر؛ الاختيار يُطبق على كل صفحات المعاينة فوراً.</p>
+<div class="cmp">
+<div class="fcol fplex"><h3>الخيار الأول</h3><span class="en">IBM Plex Sans Arabic</span>
+<div class="s1">مرحبا أحمد، إليك ملخص اليوم</div>
+<div class="s2">المتبقي في الحساب البنكي: 84,250.000 د.ك</div>
+<div class="s3">تقرير الموقع: صب خرسانة الدور الثالث بحضور 34 عاملاً، والأعمال تسير في الموعد. الدفعة الخامسة تستحق في 10 ديسمبر 2026.</div>
+<button class="btnp" type="button">إنشاء مشروع جديد</button>
+<button class="pick" type="button" onclick="choose('plex', this)">اخترت هذا الخط</button></div>
+<div class="fcol fnoto"><h3>الخيار الثاني</h3><span class="en">Noto Sans Arabic</span>
+<div class="s1">مرحبا أحمد، إليك ملخص اليوم</div>
+<div class="s2">المتبقي في الحساب البنكي: 84,250.000 د.ك</div>
+<div class="s3">تقرير الموقع: صب خرسانة الدور الثالث بحضور 34 عاملاً، والأعمال تسير في الموعد. الدفعة الخامسة تستحق في 10 ديسمبر 2026.</div>
+<button class="btnp" type="button">إنشاء مشروع جديد</button>
+<button class="pick" type="button" onclick="choose('noto', this)">اخترت هذا الخط</button></div>
+</div>
+<p class="mut" id="chosen" style="margin-top:14px"></p>
+</div>
+<script>
+function choose(f, btn){
+  localStorage.setItem('solid-font', f === 'noto' ? 'noto' : 'plex');
+  document.querySelectorAll('.pick').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  document.getElementById('chosen').textContent = 'تم اختيار: ' + (f === 'noto' ? 'نوتو سانس عربي (الخيار الثاني)' : 'آي بي إم بلكس عربي (الخيار الأول)') + ' — طُبق على كل صفحات المعاينة.';
+}
+</script>
+<script src="app.js"></script></body></html>
