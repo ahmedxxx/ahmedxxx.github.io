@@ -35,3 +35,19 @@ function info(btn) {
 }
 // notifications panel (top bell)
 function bell() { $('#notif').classList.toggle('on'); }
+function tgl(el) { el.classList.toggle('on'); }
+function person(id) {
+  $all('.pview').forEach(function (s) { s.classList.remove('on'); });
+  $('#plist').classList.remove('on');
+  $('#' + id).classList.add('on');
+  window.scrollTo(0, 0);
+}
+function plist() {
+  $all('.pview').forEach(function (s) { s.classList.remove('on'); });
+  $('#plist').classList.add('on');
+}
+function fstep(id) {
+  $all('.pview').forEach(function (s) { s.classList.remove('on'); });
+  $('#' + id).classList.add('on');
+  window.scrollTo(0, 0);
+}
