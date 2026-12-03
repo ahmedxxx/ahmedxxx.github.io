@@ -1,46 +1,136 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سوليد · اختيار الخط</title><link rel="stylesheet" href="style.css">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-.cmp{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
-@media(min-width:760px){.cmp{grid-template-columns:1fr 1fr}}
-.fcol{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-.fcol h3{font-size:15px;margin-bottom:4px}
-.fcol .en{color:var(--dim);font-size:11.5px;direction:ltr;text-align:right;display:block;margin-bottom:12px}
-.fplex{font-family:'IBM Plex Sans Arabic','Noto Arabic',sans-serif}
-.fnoto{font-family:'Noto Arabic',sans-serif}
-.s1{font-size:22px;font-weight:700}.s2{font-size:15px;margin-top:8px}.s3{font-size:13px;color:var(--dim);margin-top:8px;line-height:1.9}
-.fcol .btnp{font-size:14px;padding:10px}
-.pick{display:block;width:100%;margin-top:12px;background:none;border:1px solid var(--accent);color:var(--accent);border-radius:14px;padding:11px;font:inherit;font-weight:700;cursor:pointer}
-.pick.sel{background:var(--accent);color:#fff}
-</style></head><body><div class="wrap">
-<a class="fontsw" href="index.html" style="display:block;text-align:left;margin:10px 0">← كل الأدوار</a>
-<div class="hdr"><div><img class="logo" src="assets/SOLID_ar_Ivory.svg" alt="شعار سوليد"><div class="acct">اختيار خط التطبيق</div>
-<div class="greet">خياران رسميان</div></div></div>
-<p class="mut" style="margin-top:10px">نفس النصوص في العمودين. اضغط «اخترت هذا الخط» في العمود الذي يريحك أكثر؛ الاختيار يُطبق على كل صفحات المعاينة فوراً.</p>
-<div class="cmp">
-<div class="fcol fplex"><h3>الخيار الأول</h3><span class="en">IBM Plex Sans Arabic</span>
-<div class="s1">مرحبا أحمد، إليك ملخص اليوم</div>
-<div class="s2">المتبقي في الحساب البنكي: 84,250.000 د.ك</div>
-<div class="s3">تقرير الموقع: صب خرسانة الدور الثالث بحضور 34 عاملاً، والأعمال تسير في الموعد. الدفعة الخامسة تستحق في 10 ديسمبر 2026.</div>
-<button class="btnp" type="button">إنشاء مشروع جديد</button>
-<button class="pick" type="button" onclick="choose('plex', this)">اخترت هذا الخط</button></div>
-<div class="fcol fnoto"><h3>الخيار الثاني</h3><span class="en">Noto Sans Arabic</span>
-<div class="s1">مرحبا أحمد، إليك ملخص اليوم</div>
-<div class="s2">المتبقي في الحساب البنكي: 84,250.000 د.ك</div>
-<div class="s3">تقرير الموقع: صب خرسانة الدور الثالث بحضور 34 عاملاً، والأعمال تسير في الموعد. الدفعة الخامسة تستحق في 10 ديسمبر 2026.</div>
-<button class="btnp" type="button">إنشاء مشروع جديد</button>
-<button class="pick" type="button" onclick="choose('noto', this)">اخترت هذا الخط</button></div>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&family=Cairo:wght@400;700&family=Tajawal:wght@400;700&family=Almarai:wght@400;700&family=Rubik:wght@400;700&family=Alexandria:wght@400;700&family=Readex+Pro:wght@400;700&family=El+Messiri:wght@400;700&family=Vazirmatn:wght@400;700&family=Changa:wght@400;700&family=Mada:wght@400;700&family=Harmattan:wght@400;700&family=Markazi+Text:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Lateef:wght@400;700&family=Mirza:wght@400;700&family=Katibeh:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Aref+Ruqaa+Ink:wght@400;700&family=Reem+Kufi:wght@400;700&family=Lalezar:wght@400;700&family=Rakkas:wght@400;700&family=Qahiri:wght@400;700&family=Gulzar:wght@400;700&family=Baloo+Bhaijaan+2:wght@400;700&family=Cairo+Play:wght@400;700&display=swap" rel="stylesheet">
+</head><body><div class="wrap">
+<a class="fontsw" href="settings.html" style="display:block;text-align:left">← رجوع</a>
+<div class="hdr" style="margin-top:10px"><div><img class="logo" src="assets/SOLID_ar_Ivory.svg" alt="شعار سوليد" style="width:108px"><div class="acct">الإعدادات · الخط</div><div class="greet">اختر الخط <span>٣٠ خطاً رسمياً واضحاً، عربي وإنجليزي، في الوضعين الداكن والفاتح</span></div></div></div>
+<div class="brandstrip"></div><div class="brandtag">شركة سوليد للمقاولات</div>
+<div class="card"><h2>الخط الحالي</h2><p class="mut">الخط الحالي: <b class="fontname">آي بي إم بلكس عربي</b>. اضغط أي بطاقة لتجربة الخط فوراً على كل الشاشات (يُحفظ على جهازك). الشكل الأزرق الحالي ثابت، والوضع الداكن هو الافتراضي.</p>
+<div class="setrow"><span>معاينة بالوضع الفاتح</span><button class="tgl themetgl" type="button" onclick="theme(document.body.getAttribute('data-theme')==='light'?'dark':'light')"></button></div></div>
+<div class="fcard" onclick="pickFont(this,'IBM Plex Sans Arabic','آي بي إم بلكس عربي')">
+  <div class="fname"><span>1. آي بي إم بلكس عربي · IBM Plex Sans Arabic</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'IBM Plex Sans Arabic','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">رسمي هندسي — الاختيار الحالي <span class="tag ok">الحالي</span></div>
+</div><div class="fcard" onclick="pickFont(this,'Noto Sans Arabic','نوتو سانس عربي')">
+  <div class="fname"><span>2. نوتو سانس عربي · Noto Sans Arabic</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Noto Sans Arabic','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">واضح ومحايد</div>
+</div><div class="fcard" onclick="pickFont(this,'Noto Kufi Arabic','نوتو كوفي عربي')">
+  <div class="fname"><span>3. نوتو كوفي عربي · Noto Kufi Arabic</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Noto Kufi Arabic','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">كوفي هندسي حديث</div>
+</div><div class="fcard" onclick="pickFont(this,'Cairo','كايرو')">
+  <div class="fname"><span>4. كايرو · Cairo</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Cairo','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">حديث وشائع</div>
+</div><div class="fcard" onclick="pickFont(this,'Tajawal','تجوّل')">
+  <div class="fname"><span>5. تجوّل · Tajawal</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Tajawal','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">خفيف وواضح</div>
+</div><div class="fcard" onclick="pickFont(this,'Almarai','المراعي')">
+  <div class="fname"><span>6. المراعي · Almarai</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Almarai','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">رسمي متوازن</div>
+</div><div class="fcard" onclick="pickFont(this,'Rubik','روبيك')">
+  <div class="fname"><span>7. روبيك · Rubik</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Rubik','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">عربي ولاتيني بنفس الروح</div>
+</div><div class="fcard" onclick="pickFont(this,'Alexandria','إسكندرية')">
+  <div class="fname"><span>8. إسكندرية · Alexandria</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Alexandria','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">حديث بتسعة أوزان</div>
+</div><div class="fcard" onclick="pickFont(this,'Readex Pro','ريدكس برو')">
+  <div class="fname"><span>9. ريدكس برو · Readex Pro</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Readex Pro','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">واضح للشاشات</div>
+</div><div class="fcard" onclick="pickFont(this,'El Messiri','المسيري')">
+  <div class="fname"><span>10. المسيري · El Messiri</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'El Messiri','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">أنيق رسمي</div>
+</div><div class="fcard" onclick="pickFont(this,'Vazirmatn','وزيرمتن')">
+  <div class="fname"><span>11. وزيرمتن · Vazirmatn</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Vazirmatn','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">بسيط ومقروء</div>
+</div><div class="fcard" onclick="pickFont(this,'Changa','تشانجا')">
+  <div class="fname"><span>12. تشانجا · Changa</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Changa','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">قوي للعناوين</div>
+</div><div class="fcard" onclick="pickFont(this,'Mada','مادا')">
+  <div class="fname"><span>13. مادا · Mada</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Mada','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">نظيف وهادئ</div>
+</div><div class="fcard" onclick="pickFont(this,'Harmattan','هارماتان')">
+  <div class="fname"><span>14. هارماتان · Harmattan</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Harmattan','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">بسيط للنصوص</div>
+</div><div class="fcard" onclick="pickFont(this,'Markazi Text','نص مركزي')">
+  <div class="fname"><span>15. نص مركزي · Markazi Text</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Markazi Text','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">للنصوص الطويلة</div>
+</div><div class="fcard" onclick="pickFont(this,'Noto Naskh Arabic','نوتو نسخ عربي')">
+  <div class="fname"><span>16. نوتو نسخ عربي · Noto Naskh Arabic</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Noto Naskh Arabic','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">نسخ تقليدي للقراءة</div>
+</div><div class="fcard" onclick="pickFont(this,'Amiri','أميري')">
+  <div class="fname"><span>17. أميري · Amiri</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Amiri','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">نسخ كلاسيكي فاخر</div>
+</div><div class="fcard" onclick="pickFont(this,'Scheherazade New','شهرزاد الجديد')">
+  <div class="fname"><span>18. شهرزاد الجديد · Scheherazade New</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Scheherazade New','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">نسخ واضح</div>
+</div><div class="fcard" onclick="pickFont(this,'Lateef','لطيف')">
+  <div class="fname"><span>19. لطيف · Lateef</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Lateef','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">نسخ خفيف</div>
+</div><div class="fcard" onclick="pickFont(this,'Mirza','ميرزا')">
+  <div class="fname"><span>20. ميرزا · Mirza</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Mirza','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">نسخ أنيق</div>
+</div><div class="fcard" onclick="pickFont(this,'Katibeh','كاتبة')">
+  <div class="fname"><span>21. كاتبة · Katibeh</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Katibeh','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">عناوين تراثية</div>
+</div><div class="fcard" onclick="pickFont(this,'Aref Ruqaa','رقعة عارف')">
+  <div class="fname"><span>22. رقعة عارف · Aref Ruqaa</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Aref Ruqaa','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">رقعة رسمية</div>
+</div><div class="fcard" onclick="pickFont(this,'Aref Ruqaa Ink','رقعة عارف حبري')">
+  <div class="fname"><span>23. رقعة عارف حبري · Aref Ruqaa Ink</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Aref Ruqaa Ink','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">رقعة بلمسة حبر</div>
+</div><div class="fcard" onclick="pickFont(this,'Reem Kufi','ريم كوفي')">
+  <div class="fname"><span>24. ريم كوفي · Reem Kufi</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Reem Kufi','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">كوفي بسيط</div>
+</div><div class="fcard" onclick="pickFont(this,'Lalezar','لاله زار')">
+  <div class="fname"><span>25. لاله زار · Lalezar</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Lalezar','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">عناوين قوية</div>
+</div><div class="fcard" onclick="pickFont(this,'Rakkas','ركّاس')">
+  <div class="fname"><span>26. ركّاس · Rakkas</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Rakkas','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">عرضي للعناوين</div>
+</div><div class="fcard" onclick="pickFont(this,'Qahiri','قاهري')">
+  <div class="fname"><span>27. قاهري · Qahiri</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Qahiri','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">كوفي صارم للعناوين</div>
+</div><div class="fcard" onclick="pickFont(this,'Gulzar','جولزار')">
+  <div class="fname"><span>28. جولزار · Gulzar</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Gulzar','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">نستعليق حديث</div>
+</div><div class="fcard" onclick="pickFont(this,'Baloo Bhaijaan 2','بالو بهيجان ٢')">
+  <div class="fname"><span>29. بالو بهيجان ٢ · Baloo Bhaijaan 2</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Baloo Bhaijaan 2','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">ودود (أقل رسمية)</div>
+</div><div class="fcard" onclick="pickFont(this,'Cairo Play','كايرو بلاي')">
+  <div class="fname"><span>30. كايرو بلاي · Cairo Play</span><span class="tag">اضغط للاختيار</span></div>
+  <div class="fdemo" style="font-family:'Cairo Play','Noto Arabic',sans-serif">شركة سوليد للمقاولات · مشروع فيلا السالم · المبلغ 12,500.000 د.ك<br><span dir="ltr" style="font-size:15px">Solid Contracting Co. · Salem Villa · 12,500.000 KWD</span></div>
+  <div class="fmeta">حديث مرن</div>
 </div>
-<p class="mut" id="chosen" style="margin-top:14px"></p>
-</div>
-<script>
-function choose(f, btn){
-  localStorage.setItem('solid-font', f === 'noto' ? 'noto' : 'plex');
-  document.querySelectorAll('.pick').forEach(b => b.classList.remove('sel'));
-  btn.classList.add('sel');
-  document.getElementById('chosen').textContent = 'تم اختيار: ' + (f === 'noto' ? 'نوتو سانس عربي (الخيار الثاني)' : 'آي بي إم بلكس عربي (الخيار الأول)') + ' — طُبق على كل صفحات المعاينة.';
-}
-</script>
-<script src="app.js"></script></body></html>
+<p class="mut" style="margin-top:14px">افتراضي بانتظار اعتماد أحمد: القائمة تبدأ بالخط الحالي؛ الاختيار النهائي يصبح خط التطبيق كله.</p>
+</div><script src="app.js"></script>
+<script>function pickFont(el,en,ar){document.querySelectorAll('.fcard').forEach(x=>x.classList.remove('on'));el.classList.add('on');document.body.style.fontFamily="'"+en+"','Noto Arabic',sans-serif";localStorage.setItem('solid-font3',en);localStorage.setItem('solid-font3-ar',ar);document.querySelectorAll('.fontname').forEach(e=>e.textContent=ar);}
+(function(){var f=localStorage.getItem('solid-font3');if(f){document.body.style.fontFamily="'"+f+"','Noto Arabic',sans-serif";var ar=localStorage.getItem('solid-font3-ar');if(ar)document.querySelectorAll('.fontname').forEach(e=>e.textContent=ar);}})();</script>
+</body></html>
